@@ -10,7 +10,11 @@ holdtap = HoldTap()
 keyboard = KMKKeyboard()
 
 from kmk.modules.mouse_keys import MouseKeys
-keyboard.modules.append(MouseKeys())
+mousekeys = MouseKeys()
+mousekeys.max_speed = 20
+mousekeys.move_step = 2
+mousekeys.acc_interval = 16
+keyboard.modules.append(mousekeys)
 
 from kmk.extensions.media_keys import MediaKeys
 keyboard.extensions.append(MediaKeys())
